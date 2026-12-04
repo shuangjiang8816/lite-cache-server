@@ -1,0 +1,16 @@
+包体格式：
+{"action":"GET","key":str}
+{"action":"ADD","key":str,"value":str,"time":float}
+{"action":"REMOVE","key":str}
+返回包体:
+{"code":int,"data":str}
+缓存储存包体格式:
+{
+    "key":{
+        "value":str,
+        "timeout":{
+            "add_time":float,
+            "timeout":float
+        }
+    }
+}

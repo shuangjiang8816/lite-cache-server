@@ -1,0 +1,8 @@
+{
+    "listen":{
+        "ip":"127.0.0.1",
+        "port":8192,
+        "max_wait":1
+    },
+    "coding_format":"utf-8"
+}
