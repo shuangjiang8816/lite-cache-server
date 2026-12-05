@@ -1,0 +1,9 @@
+{
+    "net":{
+        "ip":"127.0.0.1",
+        "port":8192,
+        "timeout":2,
+        "cache_timeout":600,
+        "coding_format":"utf-8"
+    }
+}

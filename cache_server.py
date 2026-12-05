@@ -5,10 +5,11 @@ import time
 
 # 读取配置文件
 with open("config.json",'r') as f:
-    config = json.load(f)
+    config = json.load(f)['net']
 
-ip = config['listen']['ip']
-port = config['listen']['port']
+ip = config['ip']
+port = config['port']
+timeout = config['timeout']
 coding_format = config["coding_format"]
 
 class CacheServer:
@@ -42,10 +43,10 @@ class CacheServer:
         """get行为处理函数"""
         key = data.get('key') # 读取请求的值
         if not key:
-            return {"code":400,"message":"no value"}
+            return {"code":400,"message":"bad request"}
         result = self.cache.get(key) # 从缓存中取
         if not result:
-            return {"code":400,"message":"package broken"}
+            return {"code":400,"message":"no value"}
         
         if self._compute_timeout(result): # 验证有效性
             return {"code":200,"data":result["value"]}
@@ -99,7 +100,6 @@ def GC():
             remove({"key":i}) # 模拟网络请求格式
         
         time.sleep(60)
-
 GC_thread = threading.Thread(target=GC,daemon=True)
 GC_thread.start()
 
@@ -121,7 +121,7 @@ def main():
             result = cache_server.add(data)
 
     cache_server.send(result,addr)
-    print(cache)
+    print(cache_server.cache)
 
 while True:
     try:
