@@ -1,9 +1,16 @@
 {
-    "net":{
+    "server":{
         "ip":"127.0.0.1",
         "port":8192,
         "timeout":2,
-        "cache_timout":600,
+        "gc_interval":1,
+        "coding_format":"utf-8"
+    },
+    "client":{
+        "ip":"127.0.0.1",
+        "port":8192,
+        "timeout":2,
+        "cache_timeout":600,
         "coding_format":"utf-8"
     }
 }
